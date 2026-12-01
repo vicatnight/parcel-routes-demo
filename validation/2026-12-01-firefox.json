@@ -1,0 +1,334 @@
+{
+  "scope": "Synthetic offline Playwright-managed Firefox UI checks on Linux, using the exact existing shipped v2 source; no stock-browser, physical-device, Safari, human playtesting, enjoyment or buyer acceptance established.",
+  "artifact_sha256": "e12c3c6cad749f327fee0dfad6fc869add0ab74afbda82240e4d432ff8947159",
+  "browser_version": "144.0.2",
+  "playwright_version": "1.57.0",
+  "completed": true,
+  "checks": [
+    {
+      "name": "file:// offline page loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "twelve route controls and nine initial tiles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fixed depot cannot rotate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Enter rotates once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Shift+Enter inverses rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "arrow navigation advances focus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "right edge focus does not wrap",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "down arrow moves a row",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Home moves to row beginning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Ctrl+End reaches final tile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Undo restores prior orientation and move count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Undo restores initial state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Space rotates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reset restores rotations and history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unsolved delivery produces visible error and no completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 1 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 2 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 3 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 4 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 5 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 6 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 7 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 8 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 9 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 10 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 11 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route 12 solved through actual tile clicks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all twelve completion message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "final Next replays first route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reset retains session completions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "375px layout has no horizontal document overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375,
+        "tiles": [
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.79998779296875,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.79998779296875,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.79998779296875,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.79998779296875,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.80000305175781
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.79998779296875
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.79998779296875
+          },
+          {
+            "width": 57.79998779296875,
+            "height": 57.79998779296875
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.79998779296875
+          },
+          {
+            "width": 57.80000305175781,
+            "height": 57.79998779296875
+          }
+        ],
+        "board": {
+          "x": 34,
+          "y": 252.96665954589844,
+          "width": 307,
+          "height": 307,
+          "top": 252.96665954589844,
+          "right": 341,
+          "bottom": 559.9666595458984,
+          "left": 34
+        }
+      }
+    },
+    {
+      "name": "all 5x5 tiles at least 44px each direction",
+      "passed": true,
+      "detail": {
+        "width": 57.80000305175781,
+        "height": 57.80000305175781
+      }
+    },
+    {
+      "name": "mobile send scrolls board into view",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal motion starts trace",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Stop cancels trace",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reset during animation cancels pending result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cancelled trace does not overwrite reset status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal motion reaches delivered result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no page errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no attempted HTTP/S requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "page_errors": [],
+  "http_attempts": [],
+  "checked_date_utc": "2026-12-01",
+  "platform": "Linux x86_64, glibc2.36",
+  "method": "Headless Playwright-managed Firefox, offline file URL, HTTP(S) requests intercepted and recorded; reduced and normal motion checks. Real DOM clicks/keys, with recorded solution rotations supplied by the game engine.",
+  "limits": "One automated engine/runtime on Linux; not stock Firefox, current-release coverage, human enjoyment, physical-device, Safari, hosted embedding or Gumroad checkout validation. Test sequence reused from previous Chrome checks; this is a cross-engine run, not a fresh independent game-design review."
+}
