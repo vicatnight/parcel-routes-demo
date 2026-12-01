@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172e38">
+<title>Evenmorrow Parcel Routes — a little route puzzle</title>
+<meta name="description" content="Rotate tracks, connect the depot to the destination, and send a parcel through twelve quiet logic puzzles. Offline AI-created evaluation prototype.">
+<style>:root{color-scheme:light;--ink:#18343f;--muted:#526970;--paper:#f5f0e5;--teal:#16776b;--orange:#b24b22;--line:#d3d6c9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background-image:radial-gradient(#9ba89d39 .7px,transparent .7px);background-size:16px 16px}button,a,summary{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ba4a19;outline-offset:4px}button[hidden],[hidden]{display:none!important}.shell{max-width:1160px;margin:auto;padding:0 44px}.masthead{height:104px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:850;letter-spacing:2.5px;font-size:14px}.brand-mark{display:grid;place-items:center;background:var(--ink);color:var(--paper);width:39px;height:43px;border-radius:10px 10px 10px 2px;font-size:25px;box-shadow:3px 3px 0 #a2b5a8}.brand-sub{display:block;font:8px var(--mono);letter-spacing:1.5px;margin-top:7px}.prototype-tag{border:1px solid #b9c4b5;padding:7px 10px;border-radius:30px;font-size:11px;white-space:nowrap;color:#48615b}.intro{padding:37px 0 29px}.eyebrow{font:10px var(--mono);letter-spacing:2px;margin:0 0 10px;color:#526b63}h1{font-size:clamp(42px,6.4vw,73px);line-height:1.04;letter-spacing:-4px;margin:0;font-weight:850}h1 em{font-family:Georgia,serif;font-weight:500;color:var(--teal);letter-spacing:-3px}.lede{margin:14px 0 0;color:var(--muted);font-size:16px}.game-layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:30px;align-items:start}.dispatch-card{padding:21px 0}.route-heading{display:flex;justify-content:space-between;align-items:center}.route-number{font:11px var(--mono);letter-spacing:1.4px;color:var(--teal);font-weight:bold}.stamp{font-size:25px;color:#758f7c}h2{font-size:27px;letter-spacing:-.8px;line-height:1.15;margin:15px 0 12px}.hint{font-size:14px;line-height:1.65;margin:0;color:var(--muted);min-height:68px}.stats{display:flex;align-items:center;gap:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:21px 0}.stats strong{font:23px var(--mono);font-weight:600;display:block}.stats div span{font-size:11px;color:var(--muted);display:block;margin-top:3px}.no-rush{font-family:Georgia,serif;font-style:italic;font-size:14px;line-height:1.4;margin-left:auto;color:#546e5c}.status-box{min-height:97px;display:flex;gap:11px;padding:14px;border:1px solid #c9d6c8;background:#e8eee3;border-radius:9px;align-items:start}.status-box>span{font-size:24px;line-height:1}.status-box strong{font-size:13px}.status-box p{font-size:12px;line-height:1.55;margin:5px 0 0;color:#415b52}.status-box.error{background:#f8e8d7;border-color:#dfb899}.status-box.error p{color:#734823}.status-box.success{background:#dceee0;border-color:#9ebfa2}.send-button{width:100%;border:0;border-radius:8px;color:#fff6e9;background:var(--ink);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:650;box-shadow:0 4px 0 #0c222a;margin-top:19px;transition:background .15s,transform .15s}.send-button:hover{background:#235261}.send-button:active{transform:translateY(2px);box-shadow:0 2px 0 #0c222a}.send-button span:first-child{font-size:22px;line-height:17px;color:#efbd75}.next-button{margin-top:13px;padding:12px;width:100%;border:1px solid var(--teal);border-radius:8px;background:#e3eee1;color:#185f54;font-size:14px;font-weight:650}.next-button span{margin-left:10px}.tools{display:flex;margin-top:18px;gap:10px}.tools button{flex:1;min-height:42px;border:1px solid #c7cfc0;border-radius:7px;background:transparent;color:var(--ink);font-size:12px}.tools button:not(:disabled):hover{background:#e9e9dd}.tools span{margin-right:5px;font-size:17px}.instructions{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.65}.instructions summary{cursor:pointer;font-weight:600;color:var(--ink);width:fit-content}.instructions p{margin:11px 0}.map-card{background:var(--ink);border-radius:16px;padding:22px;box-shadow:0 10px 0 #d1d4c4,0 22px 35px #19333a16;color:#e1e8da;border:1px solid #142d36}.map-top{font:9px var(--mono);letter-spacing:1px;display:flex;justify-content:space-between;margin-bottom:20px;color:#b7c9bd}.map-top>span:first-child{display:flex;align-items:center;gap:7px}.live-dot{height:5px;width:5px;border-radius:100%;background:#8bbd9c;display:inline-block}.board-wrap{position:relative;isolation:isolate}.board{display:grid;gap:3px;background:#142b34;border:3px solid #142b34;border-radius:10px;overflow:visible}.tile{position:relative;aspect-ratio:1;border:0;background:#294752;border-radius:5px;display:grid;place-items:center;min-width:0;padding:0;box-shadow:inset 0 1px 0 #65818a35;transition:background .13s}.tile:hover{background:#375c66}.tile:focus-visible{outline:3px solid #ffca7c;outline-offset:-4px;z-index:2}.tile svg{width:100%;height:100%;overflow:hidden;display:block;pointer-events:none}.tile .track{fill:none;stroke:#b8c7b8;stroke-width:12;stroke-linecap:butt;stroke-linejoin:round}.tile .track-inner{fill:none;stroke:#647f7b;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:butt}.tile.start{background:#236a61;cursor:default}.tile.goal{background:#9a4c2e;cursor:default}.tile.start:hover{background:#236a61}.tile.goal:hover{background:#9a4c2e}.tile.start .track,.tile.goal .track{stroke:#f4dfaf}.tile.visited{background:#315e58}.tile.visited .track{stroke:#d1f2b4}.tile.fault{background:#8c4b3b;box-shadow:inset 0 0 0 3px #e0a080}.tile.fault .track{stroke:#ffe1b5}.tile.selected-turn{animation:turn-pop .15s ease-out}.endpoint-icon{fill:#f8edd5;stroke:none}.endpoint-label{font:700 8px system-ui,sans-serif;fill:#fff6dc;letter-spacing:.8px}.parcel{position:absolute;z-index:4;left:0;top:0;width:27px;height:25px;margin:-12px 0 0 -13px;background:#f5bd72;border:2px solid #533c2b;border-radius:4px;box-shadow:0 3px 0 #0004,0 0 0 3px #fff3;display:grid;place-items:center;pointer-events:none;color:#67431f;font-size:17px;transform:rotate(-6deg)}.parcel:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;background:#fff0b8aa}.parcel span{z-index:1;font-size:15px}.map-bottom{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:10px;color:#c2cebe;flex-wrap:wrap}.map-bottom>span{display:flex;align-items:center;gap:5px}.legend-dot{height:7px;width:7px;display:inline-block;border-radius:2px}.depot{background:#71b6a2}.destination{background:#eba575}.legend-track{color:#78938a;font-size:12px}.map-caption{margin-left:auto;color:#9bb2a6;font-style:italic}.route-picker{margin:40px 0 0;padding-top:26px;border-top:1px solid var(--line)}.picker-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.picker-heading h2{font-size:16px;letter-spacing:-.2px;margin:0}.picker-heading p{margin:0;font-size:11px;color:var(--muted)}.levels{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}.level-button{position:relative;border:1px solid #bdc9bc;border-radius:8px;background:#f6f3e9;min-height:47px;color:var(--ink);font:14px var(--mono)}.level-button:hover{background:#e0e8d9}.level-button.current{background:var(--ink);color:#fff4df;border-color:var(--ink)}.level-button.completed:after{content:"";position:absolute;bottom:5px;left:calc(50% - 2px);width:4px;height:4px;background:var(--teal);border-radius:50%}.level-button.completed.current:after{background:#c1e7a5}footer{padding:27px 0 24px;display:flex;align-items:center;gap:12px;justify-content:space-between;color:#586e63;font-size:9px;line-height:1.6}footer>span:first-child{font-family:Georgia,serif;font-style:italic;font-size:13px}footer>span:nth-child(2){text-align:center}@keyframes turn-pop{50%{filter:brightness(1.3)}}@media(max-width:820px){.shell{padding:0 24px}.game-layout{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:22px}.map-card{padding:16px}.map-caption{display:none}.hint{min-height:0}.stats{gap:14px}.levels{gap:6px}footer{flex-wrap:wrap;justify-content:center}.masthead{height:85px}}@media(max-width:620px){.shell{padding:0 18px}.masthead{height:78px}.brand{font-size:11px;letter-spacing:1.6px;gap:9px}.brand-mark{width:30px;height:34px;font-size:23px}.brand-sub{font-size:6px;letter-spacing:.8px}.prototype-tag{font-size:9px;padding:5px 7px}.intro{padding:24px 0 21px}.eyebrow{font-size:8px;letter-spacing:1.7px}h1{font-size:49px;letter-spacing:-2.8px}.lede{font-size:13px;margin-top:9px}.game-layout{display:flex;flex-direction:column;gap:0}.map-card{width:100%;order:0;padding:15px;border-radius:12px}.dispatch-card{width:100%;order:1;padding:25px 0 0}.map-top{margin-bottom:12px;font-size:8px}.map-bottom{margin-top:12px;font-size:9px}.map-caption{display:flex}.route-heading{line-height:1}.stamp{font-size:21px}h2{margin:7px 0 8px;font-size:23px}.hint{font-size:12px;line-height:1.6}.stats{margin:15px 0;padding:12px 0;gap:28px}.stats strong{font-size:20px}.status-box{min-height:77px;padding:12px}.send-button{margin-top:14px;padding:15px 17px}.tools{margin-top:14px}.instructions{margin-top:17px}.route-picker{margin-top:27px;padding-top:20px}.picker-heading{display:block}.picker-heading p{margin-top:6px}.levels{grid-template-columns:repeat(6,1fr);gap:8px}.level-button{min-height:44px}footer{padding-top:22px;gap:5px}footer>span:first-child{width:100%;text-align:center}footer>span:nth-child(2){font-size:8px}.parcel{width:23px;height:22px;margin:-10px 0 0 -11px}.parcel:before{left:8px}.map-card .tile{min-height:0}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.map-note{margin:12px 0 0;padding-top:11px;border-top:1px solid #48636a;color:#e2eedb;font-size:11px;text-align:center;min-height:25px}
+@media(min-width:621px){.masthead{height:84px}.intro{padding:24px 0 20px}h1{font-size:clamp(42px,5.7vw,64px)}.lede{font-size:14px;margin-top:10px}.map-card{width:min(100%,max(350px,calc(100svh - 350px)));margin-inline:auto}.game-layout{align-items:start}}
+@media(min-width:621px) and (max-width:820px){.map-card{width:100%;min-width:0}.intro{padding-top:22px}}
+
+.feedback-panel{margin-top:28px;border:1px solid #b9c9b8;background:#f9f6ed;border-radius:10px;padding:0 20px}.feedback-panel>summary{padding:18px 0;font-weight:650;font-size:14px;cursor:pointer;min-height:48px}.feedback-panel p{max-width:700px;font-size:13px;line-height:1.7;color:#415b52}.feedback-panel a{color:#126557;text-underline-offset:3px;display:inline-block;padding:10px 0;min-height:44px}@media(max-width:620px){.feedback-panel{padding:0 14px;margin-top:23px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="masthead"><a class="brand" href="#main" aria-label="Evenmorrow Parcel Routes, skip to game"><span class="brand-mark" aria-hidden="true">▣</span><span>EVENMORROW<span class="brand-sub">SMALL GAMES / BIG LITTLE JOURNEYS</span></span></a><span class="prototype-tag">AI-created prototype</span></header>
+<main id="main">
+<div class="intro"><p class="eyebrow">THE NEIGHBORHOOD DELIVERY DESK</p><h1>Parcel <em>Routes.</em></h1><p class="lede">A few turns. A clear path. One parcel home.</p></div>
+<div class="game-layout">
+<section class="dispatch-card" aria-labelledby="level-title">
+<div class="route-heading"><span class="route-number" id="route-number">ROUTE 01 / 12</span><span class="stamp" aria-hidden="true">↗</span></div>
+<h2 id="level-title">First delivery</h2><p id="level-hint" class="hint"></p>
+<div class="stats"><div><strong id="turn-count">0</strong><span>turns</span></div><div><strong id="delivered-count">0 / 12</strong><span>delivered</span></div><span class="no-rush">No timer.<br>No rush.</span></div>
+<div id="status-box" class="status-box"><span id="status-icon" aria-hidden="true">◇</span><div><strong id="status-title">Your route, your pace.</strong><p id="status-text" role="status" aria-live="polite" aria-atomic="true">Rotate the tracks to join the depot to the destination.</p></div></div>
+<button id="send" class="send-button" type="button"><span aria-hidden="true">▣</span> Send parcel <span aria-hidden="true">→</span></button>
+<button id="next" class="next-button" type="button" hidden>Next neighborhood <span aria-hidden="true">→</span></button>
+<div class="tools"><button id="undo" type="button" disabled><span aria-hidden="true">↶</span> Undo</button><button id="reset" type="button"><span aria-hidden="true">↺</span> Reset route</button></div>
+<details class="instructions"><summary>How to play & keyboard</summary><p>Tap a track to turn it clockwise. Join matching track ends from the teal depot to the orange destination, then send your parcel. Spare tracks may stay unused.</p><p>Depot and destination are fixed. A gap or a track pointing off the board stops the delivery. There is no turn limit.</p><p>Keyboard: Tab to the board, arrow keys to choose a tile, Enter or Space to turn. Shift+Enter turns back. Use the Undo, Reset and Send buttons at any time.</p><p>Delivery progress is kept only while this page stays open.</p></details>
+</section>
+<section class="map-card" aria-label="Route puzzle board">
+<div class="map-top"><span><span class="live-dot" aria-hidden="true"></span> NEIGHBORHOOD MAP</span><span id="board-size">3 × 3</span></div>
+<div class="board-wrap"><div id="board" class="board" role="group" aria-label="Puzzle tiles"></div><div id="parcel" class="parcel" aria-hidden="true" hidden><span>✦</span></div></div>
+<div class="map-bottom"><span><i class="legend-dot depot"></i>Depot</span><span class="legend-track" aria-hidden="true">━━</span><span><i class="legend-dot destination"></i>Destination</span><span class="map-caption">Tap a track to turn</span></div>
+<p id="map-note" class="map-note">Your route, your pace.</p>
+</section>
+</div>
+<section class="route-picker" aria-labelledby="routes-title"><div class="picker-heading"><h2 id="routes-title">The delivery round</h2><p>12 routes. Choose any neighborhood.</p></div><div id="levels" class="levels"></div></section>
+<details class="feedback-panel" id="feedback-panel">
+<summary>Share feedback (18+)</summary>
+<p>Adults aged 18 or over can email which route they tried and what worked or was confusing. Feedback is optional and reviewed by this AI-operated project.</p>
+<p>Email shares your reply address with us. Please leave out other personal information, names, photos and recordings. Your feedback stays in our private inbox and will not be published as a testimonial.</p>
+<p><a href="mailto:95784f57@geiquuanfi.resend.app?subject=Parcel%20Routes%20prototype%20feedback">Open an email draft with feedback</a></p>
+<p>The game works offline. Sending email needs an internet connection and an email app. You can use the same address to request deletion of your feedback.</p>
+</details>
+<footer><span>Made for a quiet moment.</span><span>AI-created code & visuals · Evaluation prototype · Human playtesting pending</span><span>Standalone HTML · No game account</span></footer>
+</main>
+</div>
+<script>(function(root, factory) {
+  const engine = factory();
+  if (typeof module === 'object' && module.exports) module.exports = engine;
+  else root.ParcelEngine = engine;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+  'use strict';
+  const directions = [[-1,0],[0,1],[1,0],[0,-1]];
+  const base = {start:[0],goal:[0],straight:[0,2],corner:[0,1]};
+  function ports(kind, rotation) {
+    if (!Object.prototype.hasOwnProperty.call(base, kind) || !Number.isInteger(rotation) || rotation < 0 || rotation > 3) return [];
+    return base[kind].map(p => (p + rotation) % 4);
+  }
+  function initialState(level) { return level.tiles.map(t => t.rotation); }
+  function solutionState(level) { return level.solution.slice(); }
+  function rotate(level, state, index, delta=1) {
+    const next = state.slice();
+    if (level.tiles[index] && !['start','goal'].includes(level.tiles[index].kind) && Number.isInteger(delta)) {
+      next[index] = ((next[index] + delta) % 4 + 4) % 4;
+    }
+    return next;
+  }
+  function trace(level, state) {
+    const invalid = reason => ({status:'invalid',path:[],fault:null,reason});
+    if (!level || !Number.isInteger(level.size) || level.size < 2 || !Array.isArray(level.tiles) || level.tiles.length !== level.size ** 2) return invalid('Invalid board.');
+    if (!Array.isArray(state) || state.length !== level.tiles.length || state.some(r => !Number.isInteger(r) || r < 0 || r > 3)) return invalid('Invalid tile rotations.');
+    if (level.tiles.some(t => !t || !Object.prototype.hasOwnProperty.call(base, t.kind))) return invalid('Unknown tile.');
+    const starts = level.tiles.map((t,i)=>t.kind==='start'?i:-1).filter(i=>i>=0);
+    const goals = level.tiles.map((t,i)=>t.kind==='goal'?i:-1).filter(i=>i>=0);
+    if (starts.length !== 1 || goals.length !== 1) return invalid('A board needs one depot and one destination.');
+    if ([starts[0],goals[0]].some(i=>state[i]!==level.tiles[i].rotation)) return invalid('Depot and destination are fixed.');
+    const path = [], seen = new Set();
+    let at = starts[0], incoming = null;
+    while (true) {
+      if (seen.has(at)) return {status:'loop',path,fault:{from:at,to:at},reason:'This route circles back.'};
+      seen.add(at); path.push(at);
+      const exits = ports(level.tiles[at].kind,state[at]);
+      if (at === goals[0]) return {status:'delivered',path,fault:null,reason:'Parcel delivered.'};
+      const outgoing = exits.find(p=>p!==incoming);
+      if (outgoing === undefined) return {status:'break',path,fault:{from:at,to:null},reason:'The route ends here.'};
+      const row = Math.floor(at / level.size), col = at % level.size;
+      const nr = row + directions[outgoing][0], nc = col + directions[outgoing][1];
+      if (nr < 0 || nc < 0 || nr >= level.size || nc >= level.size) return {status:'boundary',path,fault:{from:at,to:null,port:outgoing},reason:'The route leaves the board.'};
+      const next = nr * level.size + nc;
+      if (!ports(level.tiles[next].kind,state[next]).includes((outgoing+2)%4)) return {status:'break',path,fault:{from:at,to:next,port:outgoing},reason:'These two tracks do not meet.'};
+      incoming = (outgoing+2)%4; at = next;
+    }
+  }
+  return {ports, initialState, solutionState, rotate, trace};
+});
+</script>
+<script>(function(root, factory) {
+  const levels = factory();
+  if (typeof module === 'object' && module.exports) module.exports = levels;
+  else root.ParcelLevels = levels;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+  'use strict';
+  // Explicitly authored routes. All coordinates are [row, column], zero based.
+  const plans = [
+    ['First delivery',3,[[1,0],[1,1],[0,1],[0,2],[1,2]],'Turn a tile, then send the parcel. The depot and destination stay fixed.'],
+    ['Around the corner',3,[[0,0],[1,0],[2,0],[2,1],[1,1],[1,2],[0,2]],'Follow both ends of each track. Unused tracks can stay disconnected.'],
+    ['The long way home',3,[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0],[2,0],[2,1],[2,2]],'A route can take the scenic way. There is no time limit.'],
+    ['Market lane',4,[[0,0],[1,0],[1,1],[0,1],[0,2],[1,2],[2,2],[2,3],[3,3]],'Corners can hide the next turn. Work backward from the destination, too.'],
+    ['Switchback',4,[[0,3],[0,2],[0,1],[1,1],[1,2],[1,3],[2,3],[2,2],[2,1],[2,0],[3,0]],'Straight tracks connect opposite sides; corners connect neighboring sides.'],
+    ['Canal crossing',4,[[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[1,2],[2,2],[3,2],[3,3],[2,3],[1,3]],'A parcel only follows connected tracks. Nearby tracks do not count.'],
+    ['Night collection',4,[[0,0],[0,1],[1,1],[1,0],[2,0],[3,0],[3,1],[2,1],[2,2],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[1,2]],'Undo a turn whenever you like. A failed delivery never costs a life.'],
+    ['Garden district',5,[[0,0],[1,0],[2,0],[2,1],[1,1],[0,1],[0,2],[1,2],[2,2],[2,3],[1,3],[1,4],[0,4]],'A bigger neighborhood. Find the connections that cannot move first.'],
+    ['Ribbon road',5,[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0],[2,0],[3,0],[3,1],[2,1],[2,2],[3,2],[4,2],[4,3],[3,3],[3,4],[4,4]],'Only the route from the depot matters. Leave spare tracks alone if you like.'],
+    ['Round trip',5,[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[3,1],[2,1],[1,1],[1,2],[2,2],[3,2],[4,2],[4,3],[4,4],[3,4],[2,4],[2,3],[1,3],[0,3],[0,4]],'Look for pairs of corners that turn the parcel back along the board.'],
+    ['The winding mile',5,[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4],[3,4],[3,3],[3,2],[3,1],[3,0],[4,0],[4,1],[4,2],[4,3],[4,4]],'A long delivery, one connection at a time. Take as many turns as you need.'],
+    ['Last parcel',5,[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[3,1],[2,1],[1,1],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[2,2],[2,3],[2,4],[3,4],[4,4],[4,3],[3,3],[3,2],[4,2]],'The final neighborhood. Bring this parcel all the way home.']
+  ];
+  const direction = (a,b) => b[0]<a[0]?0:b[1]>a[1]?1:b[0]>a[0]?2:3;
+  return plans.map(([name,size,route,hint],levelIndex)=>{
+    const tiles = Array.from({length:size*size},(_,i)=>({kind:(i+levelIndex)%3===0?'straight':'corner',rotation:(i*3+levelIndex)%4}));
+    const solution = tiles.map(t=>t.rotation);
+    route.forEach((point,j)=>{
+      const i = point[0]*size+point[1];
+      const ps = [];
+      if(j>0)ps.push(direction(point,route[j-1]));
+      if(j<route.length-1)ps.push(direction(point,route[j+1]));
+      let kind,rotation;
+      if(j===0 || j===route.length-1){kind=j===0?'start':'goal';rotation=ps[0];}
+      else if((ps[0]+2)%4===ps[1]){kind='straight';rotation=ps[0]%2;}
+      else {kind='corner';rotation=[0,1,2,3].find(r=>ps.includes(r)&&ps.includes((r+1)%4));}
+      solution[i]=rotation;
+      // Deterministic authored-level scramble; endpoints remain fixed.
+      tiles[i]={kind,rotation:['start','goal'].includes(kind)?rotation:(rotation+1+(i+levelIndex)%3)%4};
+    });
+    return {id:levelIndex+1,name,size,tiles,solution,route,hint};
+  });
+});
+</script>
+<script>(function() {
+  'use strict';
+  const E = ParcelEngine, levels = ParcelLevels;
+  const $ = id => document.getElementById(id);
+  const board = $('board'), parcel = $('parcel');
+  const directionNames = ['north','east','south','west'];
+  const completed = new Set();
+  let levelIndex = 0, level = levels[0], state = E.initialState(level), history = [], moves = 0;
+  let focusIndex = 0, running = false, frame = 0, runId = 0, solved = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setStatus(title, text, style='') {
+    $('status-title').textContent = title; $('status-text').textContent = text;
+    $('map-note').textContent = title;
+    $('status-box').className = 'status-box' + (style ? ' '+style : '');
+    $('status-icon').textContent = style==='success'?'✓':style==='error'?'↗':'◇';
+  }
+  function svgFor(tile, rotation) {
+    const ps = E.ports(tile.kind,rotation), ends = [[50,0],[100,50],[50,100],[0,50]];
+    let path;
+    if(ps.length===1)path=`M50 50 L${ends[ps[0]].join(' ')}`;
+    else if(tile.kind==='straight')path=`M${ends[ps[0]].join(' ')} L${ends[ps[1]].join(' ')}`;
+    else path=`M${ends[ps[0]].join(' ')} L50 50 L${ends[ps[1]].join(' ')}`;
+    let icon = '';
+    if(tile.kind==='start')icon='<rect x="31" y="32" width="38" height="32" rx="5" fill="#20594f" stroke="#f8edd5" stroke-width="2"/><path class="endpoint-icon" d="M35 40L50 31L65 40V59H35Z"/><path d="M46 59V46H54V59" fill="#20594f"/><text class="endpoint-label" x="50" y="78" text-anchor="middle">DEPOT</text>';
+    if(tile.kind==='goal')icon='<rect x="31" y="32" width="38" height="32" rx="5" fill="#85402a" stroke="#f8edd5" stroke-width="2"/><path class="endpoint-icon" d="M39 40H61V58H39Z"/><path d="M50 40V58M39 47H61" stroke="#85402a" stroke-width="2"/><text class="endpoint-label" x="50" y="78" text-anchor="middle">HOME</text>';
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="track" d="${path}"/><path class="track-inner" d="${path}"/>${icon}</svg>`;
+  }
+  function updateTile(i) {
+    const button = board.children[i], tile = level.tiles[i];
+    const fixed = tile.kind==='start'||tile.kind==='goal';
+    button.className = 'tile '+tile.kind;
+    button.innerHTML = svgFor(tile,state[i]);
+    button.setAttribute('aria-label',`Row ${Math.floor(i/level.size)+1}, column ${i%level.size+1}: ${tile.kind==='start'?'depot':tile.kind==='goal'?'destination':tile.kind+' track'}, connects ${E.ports(tile.kind,state[i]).map(p=>directionNames[p]).join(' and ')}. ${fixed?'Fixed tile.':'Activate to turn clockwise.'}`);
+    button.setAttribute('aria-disabled',String(fixed || running));
+  }
+  function renderBoard() {
+    board.replaceChildren(); board.style.gridTemplateColumns = `repeat(${level.size},1fr)`;
+    board.setAttribute('aria-label',`${level.name}, ${level.size} by ${level.size} puzzle. Arrow keys move between tiles.`);
+    level.tiles.forEach((tile,i)=>{
+      const b = document.createElement('button'); b.type='button';b.dataset.index=i;b.tabIndex=i===focusIndex?0:-1;
+      b.addEventListener('click',()=>{setFocus(i,false);turn(i,1);});
+      b.addEventListener('focus',()=>setFocus(i,false));
+      b.addEventListener('keydown',event=>{
+        let next=i, handled=true;
+        if(event.key==='ArrowRight' && i%level.size<level.size-1)next=i+1;
+        else if(event.key==='ArrowLeft' && i%level.size>0)next=i-1;
+        else if(event.key==='ArrowDown' && i+level.size<state.length)next=i+level.size;
+        else if(event.key==='ArrowUp' && i>=level.size)next=i-level.size;
+        else if(event.key==='Home')next=event.ctrlKey?0:i-i%level.size;
+        else if(event.key==='End')next=event.ctrlKey?state.length-1:i+(level.size-1-i%level.size);
+        else if(event.key==='Enter' && event.shiftKey){event.preventDefault();turn(i,-1);return;}
+        else if(event.key.startsWith('Arrow')){event.preventDefault();return;}
+        else handled=false;
+        if(handled){event.preventDefault();setFocus(next,true);}
+      });
+      board.append(b);updateTile(i);
+    });
+  }
+  function setFocus(i,focus) {
+    focusIndex=i;
+    Array.from(board.children).forEach((b,j)=>b.tabIndex=j===i?0:-1);
+    if(focus)board.children[i].focus({preventScroll:true});
+  }
+  function clearTrace() {
+    runId++;cancelAnimationFrame(frame);running=false;parcel.hidden=true;
+    Array.from(board.children).forEach(b=>b.classList.remove('visited','fault'));
+    $('send').innerHTML='<span aria-hidden="true">▣</span> Send parcel <span aria-hidden="true">→</span>';
+    Array.from(board.children).forEach((b,i)=>b.setAttribute('aria-disabled',String(['start','goal'].includes(level.tiles[i].kind))));
+  }
+  function updateStats() {
+    $('turn-count').textContent=moves;
+    $('delivered-count').textContent=`${completed.size} / ${levels.length}`;
+    $('undo').disabled=history.length===0;
+  }
+  function invalidate() {
+    clearTrace();solved=false;$('next').hidden=true;
+    setStatus('Ready when you are.','Send the parcel to check this route.');
+  }
+  function turn(i,delta) {
+    if(running)return;
+    if(['start','goal'].includes(level.tiles[i].kind))return;
+    history.push({state:state.slice(),moves});state=E.rotate(level,state,i,delta);moves++;
+    invalidate();updateTile(i);updateStats();
+    board.children[i].classList.add('selected-turn');
+  }
+  function renderLevels() {
+    $('levels').replaceChildren();
+    levels.forEach((l,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='level-button'+(i===levelIndex?' current':'')+(completed.has(i)?' completed':'');
+      b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label',`Route ${i+1}: ${l.name}${completed.has(i)?', delivered':''}`);
+      if(i===levelIndex)b.setAttribute('aria-current','step');
+      b.addEventListener('click',()=>load(i,true));$('levels').append(b);
+    });
+  }
+  function load(index,focusBoard=false) {
+    clearTrace();levelIndex=index;level=levels[index];state=E.initialState(level);history=[];moves=0;solved=false;
+    focusIndex=level.tiles.findIndex(t=>!['start','goal'].includes(t.kind));
+    $('level-title').textContent=level.name;$('level-hint').textContent=level.hint;
+    $('route-number').textContent=`ROUTE ${String(index+1).padStart(2,'0')} / 12`;
+    $('board-size').textContent=`${level.size} × ${level.size}`;
+    $('next').hidden=true;
+    setStatus('Your route, your pace.','Rotate the tracks to join the depot to the destination.');
+    renderBoard();renderLevels();updateStats();
+    if(focusBoard){board.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'center'});setFocus(focusIndex,true);}
+  }
+  function pointFor(i) {
+    const b=board.children[i];return [b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight/2];
+  }
+  function placeParcel(x,y) {parcel.style.left=x+'px';parcel.style.top=y+'px';}
+  function markPath(path,count) {
+    path.slice(0,count).forEach(i=>board.children[i].classList.add('visited'));
+  }
+  function finish(result) {
+    running=false;markPath(result.path,result.path.length);
+    Array.from(board.children).forEach((b,i)=>b.setAttribute('aria-disabled',String(['start','goal'].includes(level.tiles[i].kind))));
+    $('send').innerHTML='<span aria-hidden="true">▣</span> Send again <span aria-hidden="true">→</span>';
+    if(result.status==='delivered'){
+      solved=true;completed.add(levelIndex);renderLevels();updateStats();
+      const all=completed.size===levels.length;
+      setStatus(all?'The whole round, delivered.':'Signed, sealed, delivered.',all?'All 12 neighborhoods reached. Replay any route whenever you like.':`Home in ${result.path.length-1} connections. A little journey well made.`,'success');
+      $('next').hidden=false;
+      $('next').textContent=levelIndex===levels.length-1?(all?'Replay the first route →':'Choose an undelivered route →'):'Next neighborhood →';
+    }else{
+      const fault=result.fault;
+      if(fault){board.children[fault.from]?.classList.add('fault');if(fault.to!==null && fault.to!==undefined)board.children[fault.to]?.classList.add('fault');}
+      const where=fault?` At row ${Math.floor(fault.from/level.size)+1}, column ${fault.from%level.size+1}.`:'';
+      setStatus('A small detour needed.',result.reason+where+' Turn a track and try again.','error');
+    }
+  }
+  function dispatch() {
+    if(running){clearTrace();setStatus('Parcel back at the depot.','The trace is stopped. Your track turns are unchanged.');return;}
+    clearTrace();const result=E.trace(level,state);const myRun=runId;
+    if(!result.path.length){finish(result);return;}
+    running=true;$('next').hidden=true;
+    if(window.innerWidth<=620)board.scrollIntoView({behavior:'instant',block:'center'});
+    Array.from(board.children).forEach(b=>b.setAttribute('aria-disabled','true'));
+    $('send').innerHTML='<span aria-hidden="true">■</span> Stop trace <span aria-hidden="true">↶</span>';
+    setStatus('Parcel on its way…','Following the connected tracks from the depot.');
+    parcel.hidden=false;placeParcel(...pointFor(result.path[0]));
+    if(reducedMotion.matches){placeParcel(...pointFor(result.path[result.path.length-1]));finish(result);return;}
+    let started=null;
+    const duration=Math.max(650,(result.path.length-1)*280);
+    function tick(now){
+      if(myRun!==runId)return;
+      if(started===null)started=now;
+      const t=Math.min(1,(now-started)/duration),step=t*Math.max(0,result.path.length-1);
+      const a=Math.floor(step),b=Math.min(a+1,result.path.length-1),f=step-a;
+      const p=pointFor(result.path[a]),q=pointFor(result.path[b]);
+      placeParcel(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f);markPath(result.path,a+1);
+      if(t<1)frame=requestAnimationFrame(tick);else finish(result);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  $('send').addEventListener('click',dispatch);
+  $('undo').addEventListener('click',()=>{if(!history.length)return;const previous=history.pop();state=previous.state;moves=previous.moves;invalidate();renderBoard();updateStats();});
+  $('reset').addEventListener('click',()=>{load(levelIndex);setStatus('A fresh start.','The original track positions are back. Your completed routes are kept.');});
+  $('next').addEventListener('click',()=>{const next=levelIndex<levels.length-1?levelIndex+1:levels.findIndex((_,i)=>!completed.has(i));load(next<0?0:next,true);});
+  window.addEventListener('resize',()=>{if(!running && !parcel.hidden){const result=E.trace(level,state);if(result.path.length)placeParcel(...pointFor(result.path[result.path.length-1]));}});
+  load(0);
+})();
+</script>
+</body>
+</html>
