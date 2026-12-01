@@ -8,7 +8,7 @@ Rotate the tracks to connect the teal depot to the orange destination. Select **
 2. Open the extracted folder and double-click `index.html`.
 3. If needed, right-click the file and choose **Open with → Google Chrome**.
 
-No installation, game account or internet connection is needed to play the extracted file. Desktop Chrome has been checked. Mobile file opening, Safari and physical-device play remain unverified.
+No installation, game account or internet connection is needed to play the extracted file. Desktop Chrome has been checked. [A dated automated Firefox check](validation/2026-12-01-firefox.md) also passed for the unchanged v2 file in Playwright-managed Firefox 144.0.2 on Linux. Mobile file opening, Safari and physical-device play remain unverified.
 
 ## Controls
 
